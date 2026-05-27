@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+
+# Node.js
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test outputs / scratch
+test-outputs/
+*-workspace/
+scratch/
+tmp/
+
+# OS junk
+Thumbs.db
+desktop.ini
+
+# Local config (per-plugin secrets, if any)
+.env
+.env.local
