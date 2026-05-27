@@ -1,97 +1,97 @@
 # Claude Cowork Plugins / Skills
 
-Монорепозиторій з персональними плагінами та скілами для **Claude Cowork**.
+Monorepo of personal plugins and skills for **Claude Cowork**.
 
-Кожна папка в корені — окремий плагін або скіл, готовий до встановлення. Скомпільовані `.skill` файли лежать у `<plugin>/dist/` з версією у назві.
-
----
-
-## Доступні плагіни/скіли
-
-| Плагін                                       | Версія | Призначення                                                                    |
-| -------------------------------------------- | ------ | ------------------------------------------------------------------------------ |
-| [`course-creator/`](./course-creator/)       | 1.0.0  | Генерація університетських курсів (робоча програма + лекції + практичні)       |
-
-> Список оновлюється при додаванні нових плагінів.
+Each folder at the root is a standalone plugin or skill, ready to install. Compiled `.skill` artifacts live in `<plugin>/dist/` with the version in the filename.
 
 ---
 
-## Як встановити будь-який плагін
+## Available plugins / skills
 
-1. Перейди в папку плагіна, який тебе цікавить.
-2. Відкрий `dist/` — там лежать готові `.skill` файли з версіями.
-3. Завантаж потрібну версію.
-4. Перетягни у вікно Claude Cowork → «Save skill».
+| Plugin                                       | Version | Purpose                                                                  |
+| -------------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| [`course-creator/`](./course-creator/)       | 1.0.0   | Generate university course materials (syllabus + lectures + practicals)  |
 
-Кожен плагін має власний `README.md` з детальною документацією.
+> This list is updated when new plugins are added.
 
 ---
 
-## Структура репозиторію
+## How to install any plugin
+
+1. Open the folder of the plugin you need.
+2. Go into `dist/` — built `.skill` files live there, named with their version.
+3. Download the version you want.
+4. Drag it into the Claude Cowork window → click **Save skill**.
+
+Each plugin has its own `README.md` with detailed documentation.
+
+---
+
+## Repository layout
 
 ```
 plugins/
-├── README.md                    ← цей файл (огляд монорепо)
-├── .gitignore                   ← єдиний gitignore для всіх плагінів
-└── <plugin-name>/               ← один плагін = одна папка
-    ├── README.md                ← документація плагіна
-    ├── SKILL.md                 ← головний файл скіла
-    ├── references/              ← детальні гайди
-    ├── scripts/                 ← допоміжні скрипти
-    ├── assets/                  ← шаблони та статичні файли
-    └── dist/                    ← скомпільовані .skill артефакти
+├── README.md                    ← this file (monorepo overview)
+├── .gitignore                   ← single gitignore for all plugins
+└── <plugin-name>/               ← one plugin = one folder
+    ├── README.md                ← plugin-specific docs
+    ├── SKILL.md                 ← skill entry point
+    ├── references/              ← detailed guides
+    ├── scripts/                 ← helper scripts
+    ├── assets/                  ← templates and static files
+    └── dist/                    ← compiled .skill artifacts
         └── <plugin>-vX.Y.Z.skill
 ```
 
 ---
 
-## Як додати новий плагін у репозиторій
+## How to add a new plugin
 
-1. Створи папку з назвою плагіна у корені (kebab-case): `mkdir my-new-plugin`.
-2. Заповни її стандартною структурою (`SKILL.md`, `references/`, `scripts/`, тощо).
-3. Додай `README.md` плагіна.
-4. Запакуй у `.skill` через `package_skill.py` зі скіла `skill-creator` і поклади у `dist/`.
-5. Додай рядок про новий плагін у таблицю «Доступні плагіни» цього README.
-6. Закомміть:
+1. Create a folder at the repo root with a kebab-case name: `mkdir my-new-plugin`.
+2. Fill it with the standard layout (`SKILL.md`, `references/`, `scripts/`, etc.).
+3. Add a `README.md` for the plugin.
+4. Package it as a `.skill` file using `package_skill.py` from the `skill-creator` skill, and drop the output into `dist/`.
+5. Add a row for your plugin to the "Available plugins" table in this README.
+6. Commit:
    ```bash
-   git add my-new-plugin/
+   git add my-new-plugin/ README.md
    git commit -m "Add my-new-plugin v0.1.0"
    ```
 
 ---
 
-## Версіонування
+## Versioning
 
-Кожен плагін версіонується незалежно за **Semantic Versioning**:
+Each plugin is versioned independently using **Semantic Versioning**:
 
-- **MAJOR** (`1.0.0` → `2.0.0`) — несумісні зміни структури або API
-- **MINOR** (`1.0.0` → `1.1.0`) — нова функціональність зі зворотньою сумісністю
-- **PATCH** (`1.0.0` → `1.0.1`) — виправлення без зміни функціоналу
+- **MAJOR** (`1.0.0` → `2.0.0`) — breaking changes to structure or API
+- **MINOR** (`1.0.0` → `1.1.0`) — new backwards-compatible functionality
+- **PATCH** (`1.0.0` → `1.0.1`) — bug fixes without functional changes
 
-При релізі нової версії плагіна:
-1. Перепакуй `.skill` файл з новою версією у назві.
-2. Поклади старі версії поряд (зберігай історію).
-3. Закомміть з повідомленням `<plugin>: vX.Y.Z — short description`.
-
----
-
-## Workflow з GitHub (опційно)
-
-Якщо репозиторій буде на GitHub:
-
-- **Releases** — для кожного релізу будь-якого плагіна створюй GitHub Release з тегом `<plugin>/vX.Y.Z` (наприклад, `course-creator/v1.0.0`). Прикріплюй `.skill` файл як артефакт.
-- **Issues** — для збору фідбеку від команди.
-- **Branches** — для розробки нових плагінів використовуй гілки `feature/<plugin-name>`.
+When releasing a new plugin version:
+1. Repackage the `.skill` file with the new version in its name.
+2. Keep older versions alongside (preserve history).
+3. Commit with a message like `<plugin>: vX.Y.Z — short description`.
 
 ---
 
-## Вимоги
+## GitHub workflow (optional)
 
-- Claude Desktop App з увімкненим режимом **Cowork** для встановлення `.skill` файлів.
-- Решта вимог — індивідуальні для кожного плагіна (див. їх README).
+If the repository ends up on GitHub:
+
+- **Releases** — for each plugin release, create a GitHub Release tagged `<plugin>/vX.Y.Z` (e.g., `course-creator/v1.0.0`). Attach the `.skill` file as a release asset.
+- **Issues** — collect feedback from teammates.
+- **Branches** — develop new plugins on `feature/<plugin-name>` branches.
 
 ---
 
-## Ліцензія та контакти
+## Requirements
 
-Внутрішній інструмент. За питаннями — **Валентин Тупота** (gm.tupota.valik@gmail.com).
+- Claude Desktop App with **Cowork** mode enabled — required to install `.skill` files.
+- Per-plugin requirements (Node.js, Python, accounts, etc.) are listed in each plugin's README.
+
+---
+
+## License & contact
+
+Internal tooling. For questions or proposals, contact **Valentyn Tupota** (gm.tupota.valik@gmail.com).
